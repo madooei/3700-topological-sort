@@ -73,48 +73,48 @@ public abstract class TopologicalSortTest {
   }
 
   @Test
-  public void orderOfTheCourseGraphHasSixVertices() {
-    List<Integer> order = topologicalOrder(courseGraph());
+  public void orderOfTheClassGraphHasSixVertices() {
+    List<Integer> order = topologicalOrder(classGraph());
     assertEquals(6, order.size());
   }
 
   @Test
-  public void orderOfTheCourseGraphHasEveryVertex() {
-    List<Integer> order = topologicalOrder(courseGraph());
+  public void orderOfTheClassGraphHasEveryVertex() {
+    List<Integer> order = topologicalOrder(classGraph());
     for (int vertex = 0; vertex <= 5; vertex++) {
       assertTrue(order.contains(vertex));
     }
   }
 
   @Test
-  public void orderPutsTheCourseWithNoPrerequisitesFirst() {
-    List<Integer> order = topologicalOrder(courseGraph());
+  public void orderPutsTheClassThatUsesNoOtherClassFirst() {
+    List<Integer> order = topologicalOrder(classGraph());
     assertEquals(0, order.indexOf(0));
   }
 
   @Test
-  public void orderPutsThreeAfterBothOfItsPrerequisites() {
-    // The course graph has two orders: 0, 1, 2, 3, 5, 4 and 0, 2, 1, 3, 5, 4.
-    List<Integer> order = topologicalOrder(courseGraph());
+  public void orderPutsThreeAfterBothClassesItUses() {
+    // The class graph has two orders: 0, 1, 2, 3, 5, 4 and 0, 2, 1, 3, 5, 4.
+    List<Integer> order = topologicalOrder(classGraph());
     assertEquals(3, order.indexOf(3));
   }
 
   @Test
   public void orderPutsFiveBeforeFour() {
     // A breadth-first search from 0 reaches 4 before 5.
-    List<Integer> order = topologicalOrder(courseGraph());
+    List<Integer> order = topologicalOrder(classGraph());
     assertEquals(4, order.indexOf(5));
   }
 
   @Test
-  public void orderPutsTheLastCourseLast() {
-    List<Integer> order = topologicalOrder(courseGraph());
+  public void orderPutsTheLastClassLast() {
+    List<Integer> order = topologicalOrder(classGraph());
     assertEquals(5, order.indexOf(4));
   }
 
   @Test
-  public void everyEdgeOfTheCourseGraphPointsForward() {
-    Graph<Integer> graph = courseGraph();
+  public void everyEdgeOfTheClassGraphPointsForward() {
+    Graph<Integer> graph = classGraph();
     List<Integer> order = topologicalOrder(graph);
     assertEveryEdgePointsForward(graph, order);
   }
@@ -134,7 +134,7 @@ public abstract class TopologicalSortTest {
   }
 
   @Test
-  public void orderPutsAVertexAfterEveryOneOfItsPrerequisites() {
+  public void orderPutsAVertexAfterEveryVertexWithAnEdgeToIt() {
     // 0, 1, and 2 each have an edge to 3, so 3 goes last.
     Graph<Integer> graph = vertices(4);
     graph.addEdge(0, 3);
@@ -170,7 +170,7 @@ public abstract class TopologicalSortTest {
 
   @Test
   public void orderDoesNotChangeTheEdgesOfTheGraph() {
-    Graph<Integer> graph = courseGraph();
+    Graph<Integer> graph = classGraph();
     topologicalOrder(graph);
     assertEquals(7, graph.numEdges());
   }
@@ -193,8 +193,8 @@ public abstract class TopologicalSortTest {
     return graph;
   }
 
-  // The six courses: an edge goes from a prerequisite to the course that needs it.
-  private Graph<Integer> courseGraph() {
+  // The six classes: an edge goes from a class to a class that uses it.
+  private Graph<Integer> classGraph() {
     Graph<Integer> graph = vertices(6);
     graph.addEdge(0, 1);
     graph.addEdge(0, 2);
