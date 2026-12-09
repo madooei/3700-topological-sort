@@ -64,4 +64,4 @@ code/
 - `topologicalsort.TopologicalSortDepthFirst` — `topologicalOrder` starts a recursive depth-first search from every vertex that is not visited yet. It adds a vertex to the reverse order when its call returns, then reads the reverse order backward.
 - `topologicalsort.TopologicalSortTest` — the scenarios every version must pass. A graph can have more than one topological order, so most tests check that every edge points forward, or check the place of a vertex that has only one possible place.
 - `set.HashSet` — the visited set and the sets of in-neighbors: the hash set from the chapter on separate chaining, copied unchanged.
-- `demo.TopologicalSortKahnDemo`, `demo.TopologicalSortKahnBackwardDemo`, and `demo.TopologicalSortDepthFirstDemo` — each runs one version on the chapter's graph of six courses and prints the order.
+- `demo.TopologicalSortKahnDemo`, `demo.TopologicalSortKahnBackwardDemo`, and `demo.TopologicalSortDepthFirstDemo` — each runs one version on the chapter's graph of six classes and prints the order.

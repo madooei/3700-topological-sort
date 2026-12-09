@@ -5,7 +5,7 @@ import graph.Graph;
 import list.List;
 import topologicalsort.TopologicalSortDepthFirst;
 
-/** A demo of TopologicalSortDepthFirst on the chapter's graph of six courses. */
+/** A demo of TopologicalSortDepthFirst on the chapter's graph of six classes. */
 public final class TopologicalSortDepthFirstDemo {
 
   private TopologicalSortDepthFirstDemo() {
@@ -13,7 +13,7 @@ public final class TopologicalSortDepthFirstDemo {
   }
 
   public static void main(String[] args) {
-    Graph<Integer> graph = buildCourseGraph();
+    Graph<Integer> graph = buildClassGraph();
     System.out.println("edges: 0->1, 0->2, 1->3, 1->4, 2->3, 3->5, 5->4");
 
     // The graph has two topological orders. Expect 0, 1, 2, 3, 5, 4 or 0, 2, 1, 3, 5, 4.
@@ -25,9 +25,9 @@ public final class TopologicalSortDepthFirstDemo {
     System.out.println(line);
   }
 
-  // The chapter's example: six courses, 0 through 5. An edge goes from a
-  // prerequisite to the course that needs it.
-  private static Graph<Integer> buildCourseGraph() {
+  // The chapter's example: six classes, 0 through 5. An edge goes from a
+  // class to a class that uses it.
+  private static Graph<Integer> buildClassGraph() {
     Graph<Integer> graph = new AdjacencyListGraph<>();
     for (int vertex = 0; vertex <= 5; vertex++) {
       graph.addVertex(vertex);
